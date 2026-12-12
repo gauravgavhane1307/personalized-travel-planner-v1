@@ -22,7 +22,7 @@ export function Footer() {
             <span>Wayfarer</span>
           </div>
           <p style={{ margin: "0.45rem 0 0", color: "var(--text-muted)", fontSize: "0.86rem" }}>
-            Personalized travel itineraries powered by FastAPI, Supabase &amp; Groq AI.
+            "Discover new places. Create unforgettable journeys."
           </p>
         </div>
 

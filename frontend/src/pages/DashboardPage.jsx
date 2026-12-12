@@ -14,7 +14,6 @@ import { ErrorBanner } from "../components/ErrorBanner";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { TripCard } from "../components/TripCard";
 import { useAuth } from "../hooks/useAuth";
-import { checkBackendHealth } from "../services/api";
 import { listSavedPlaces } from "../services/savedPlacesService";
 import { listTrips } from "../services/tripService";
 import { getTripDurationDays, isUpcomingTrip } from "../utils/formatters";
@@ -23,7 +22,6 @@ export function DashboardPage() {
   const { user, profile } = useAuth();
   const [trips, setTrips] = useState([]);
   const [savedPlaces, setSavedPlaces] = useState([]);
-  const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -34,14 +32,16 @@ export function DashboardPage() {
     setLoading(true);
     setError("");
     try {
-      const [tripsRes, savedRes, healthRes] = await Promise.all([
-        listTrips(),
-        listSavedPlaces(),
-        checkBackendHealth().catch(() => null),
+      const [tripsRes, savedRes] = await Promise.all([
+       listTrips(),
+       listSavedPlaces(),
       ]);
+
+setTrips(tripsRes?.items || []);
+setSavedPlaces(savedRes?.items || []);
       setTrips(tripsRes?.items || []);
       setSavedPlaces(savedRes?.items || []);
-      setHealth(healthRes);
+      
     } catch (err) {
       setError(err?.message || "Unable to load your dashboard data.");
     } finally {
@@ -83,11 +83,7 @@ export function DashboardPage() {
                 <Sparkles size={13} />
                 Your Travel Workspace
               </span>
-              {health?.status === "ok" && (
-                <span className="badge" style={{ background: "rgba(31, 111, 84, 0.85)", color: "#fff" }}>
-                  API Connected ({health.ai_provider})
-                </span>
-              )}
+             
             </div>
             <h1 className="display-font" style={{ margin: "0.6rem 0 0.35rem", fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}>
               Welcome back, {displayName}
@@ -151,14 +147,17 @@ export function DashboardPage() {
               </div>
 
               <div className="card card-pad">
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", color: "var(--text-muted)", fontSize: "0.86rem" }}>
-                  <span>Days &amp; Cities Planned</span>
-                  <Compass size={16} color="var(--brand-gold)" />
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", color: "var(--text-muted)", fontSize: "0.86rem" }}>
+                    <span>Days Planned</span>
+                    <Compass size={16} color="var(--brand-gold)" />
+                  </div>
+                  <div className="display-font" style={{ fontSize: "2rem", fontWeight: 700, marginTop: "0.35rem" }}>
+                    {totalPlannedDays} Days
+                  </div>
+                  <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: "0.2rem" }}>
+                    {uniqueDestinations} Unique {uniqueDestinations === 1 ? "Destination" : "Destinations"}
+                  </div>
                 </div>
-                <div className="display-font" style={{ fontSize: "2rem", fontWeight: 700, marginTop: "0.35rem" }}>
-                  {totalPlannedDays}d / {uniqueDestinations}
-                </div>
-              </div>
             </div>
 
             <section style={{ marginBottom: "2.5rem" }}>
