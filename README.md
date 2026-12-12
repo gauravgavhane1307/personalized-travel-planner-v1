@@ -1,14 +1,14 @@
 # Personalized Travel Itinerary Planner
 
-A full-stack personalized travel itinerary planner built with **FastAPI**, **Supabase** (PostgreSQL + Auth + RLS), **Groq AI** (with pluggable provider support), **Unsplash API**, and a **React + Vite** frontend.
+A full-stack personalized travel itinerary planner built with **FastAPI**, **Supabase** (PostgreSQL + Auth + RLS), **Google Gemini AI**, **Unsplash API**, and a **React + Vite** frontend.
 
 ## Tech Stack
 
 - **Backend**: Python 3.11+, FastAPI, Pydantic v2, httpx
 - **Database & Auth**: Supabase PostgreSQL (with Row Level Security) & Supabase Auth
-- **AI Integration**: Groq (default), Hugging Face Inference API, Ollama (local)
+- **AI Integration**: Google Gemini API (`gemini-3.1-flash-lite`)
 - **Images**: Unsplash API
-- **Frontend**: React.js + Vite (planned)
+- **Frontend**: React.js + Vite
 - **Deployment**: Render (Backend), Vercel (Frontend)
 
 ## Repository Structure
@@ -22,22 +22,27 @@ Personalized-Travel-Planner-New/
 │   │   ├── auth.py              # Supabase Bearer token verification & ownership checks
 │   │   ├── routes/              # Modular API routers
 │   │   ├── services/            # Database, AI, trip, history, route optimizer, Unsplash
-│   │   ├── providers/           # Abstract LLMProvider + Groq/HuggingFace/Ollama
+│   │   ├── providers/           # AI provider implementations
 │   │   ├── prompts/             # Compact JSON prompt builders
 │   │   ├── schemas/             # Pydantic request/response contracts
 │   │   └── utils/               # Centralized AppError hierarchy & exception handlers
-│   ├── tests/                   # Pytest unit & API test suite (mocked external services)
+│   ├── tests/                   # Pytest unit & API test suite
 │   ├── requirements.txt
 │   └── .env.example
 ├── database/
-│   └── schema.sql               # Supabase tables, indexes, triggers, and RLS policies
-├── frontend/                    # React + Vite workspace
+│   └── schema.sql
+├── frontend/                    # React + Vite application
 ├── API.md
 ├── ARCHITECTURE.md
 ├── SETUP.md
 └── README.md
-```
 
 ## Quick Start
 
 See [SETUP.md](SETUP.md) for local setup, Supabase schema initialization, environment variable configuration, and running tests.
+
+## AI Provider
+
+The application currently uses Google Gemini for AI-powered itinerary generation.
+
+The API key must be configured securely as an environment variable. Never commit your actual API keys or `.env` files to Git.
