@@ -43,6 +43,4 @@ See [SETUP.md](SETUP.md) for local setup, Supabase schema initialization, enviro
 
 ## AI Provider
 
-The application currently uses Google Gemini for AI-powered itinerary generation.
-
-The API key must be configured securely as an environment variable. Never commit your actual API keys or `.env` files to Git.
+The application currently uses Google Gemini for AI-powered itinerary generation..
