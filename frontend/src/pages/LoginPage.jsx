@@ -106,6 +106,19 @@ export function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
             {fieldErrors.password && <span className="form-error">{fieldErrors.password}</span>}
+
+            <div style={{ textAlign: "right", marginTop: "0.25rem" }}>
+              <Link
+                to="/forgot-password"
+                style={{
+                  color: "var(--brand-primary)",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                }}
+              >
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           <button

@@ -707,9 +707,15 @@ textarea {
 /* Itinerary Layout */
 .itinerary-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
   gap: 1.5rem;
   align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.itinerary-layout > * {
+  min-width: 0;
 }
 
 @media (max-width: 960px) {

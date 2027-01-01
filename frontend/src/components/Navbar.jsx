@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Compass, LogOut, Menu, PlusCircle, X } from "lucide-react";
+import { LogOut, Menu, PlusCircle, X } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
@@ -27,9 +27,11 @@ export function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand-logo" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">
-            <Compass size={18} />
-          </span>
+         <img
+          src="/wayfarerlogo.webp"
+          alt=""
+          className="brand-mark"
+        />
           <span>Wayfarer</span>
         </Link>
 

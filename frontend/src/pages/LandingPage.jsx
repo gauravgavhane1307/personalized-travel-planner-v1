@@ -81,10 +81,6 @@ export function LandingPage() {
       <section className="hero-section">
         <div className="container hero-grid">
           <div>
-            <span className="badge badge-teal">
-              <Compass size={14} />
-              Personalized AI Travel Architecture
-            </span>
             <h1 className="hero-title">Your Journey, Your Way.</h1>
             <p style={{ margin: 0, fontSize: "1.1rem", color: "var(--text-secondary)", maxWidth: 540 }}>
               Design thoughtful, neighborhood-smart itineraries tailored to your budget, pace, and

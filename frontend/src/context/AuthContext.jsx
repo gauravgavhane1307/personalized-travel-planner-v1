@@ -102,6 +102,35 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
+  const resetPassword = useCallback(async (email) => {
+  if (!supabase) {
+    throw new Error("Supabase is not configured.");
+  }
+
+  const { data, error } = await supabase.auth.resetPasswordForEmail(
+    email.trim(),
+    {
+      redirectTo: `${window.location.origin}/reset-password`,
+    }
+  );
+
+  if (error) throw error;
+  return data;
+}, []);
+
+const updatePassword = useCallback(async (newPassword) => {
+  if (!supabase) {
+    throw new Error("Supabase is not configured.");
+  }
+
+  const { data, error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+
+  if (error) throw error;
+  return data;
+}, []);
+
   const signOut = useCallback(async () => {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -122,6 +151,8 @@ export function AuthProvider({ children }) {
       isSupabaseConfigured,
       signIn,
       signUp,
+      resetPassword,
+      updatePassword,
       signOut,
       refreshProfile: () => loadBackendProfile(session?.access_token),
     }),
@@ -133,6 +164,8 @@ export function AuthProvider({ children }) {
       loading,
       signIn,
       signUp,
+      resetPassword,
+      updatePassword,
       signOut,
       loadBackendProfile,
     ]

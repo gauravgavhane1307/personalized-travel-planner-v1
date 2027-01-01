@@ -78,13 +78,7 @@ setSavedPlaces(savedRes?.items || []);
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-              <span className="badge" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}>
-                <Sparkles size={13} />
-                Your Travel Workspace
-              </span>
-             
-            </div>
+            
             <h1 className="display-font" style={{ margin: "0.6rem 0 0.35rem", fontSize: "clamp(1.7rem, 3vw, 2.3rem)" }}>
               Welcome back, {displayName}
             </h1>
